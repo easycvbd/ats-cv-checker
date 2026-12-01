@@ -220,7 +220,7 @@ function checkCV(){
  var rep={}; low.split(/\s+/).forEach(function(w){if(w.length>4) rep[w]=(rep[w]||0)+1;});
  var mostRep=Object.keys(rep).map(function(k){return [k,rep[k]];}).sort(function(a,b){return b[1]-a[1];})[0];
  var spellFound=Object.keys(SPELL).filter(function(w){return low.indexOf(w)>=0;});
- var lenScore=wc<120?4:wc<200?7:wc<=700?10:wc<=1000?7:4;
+ var lenScore=wc<120?0:wc<200?3:wc<=700?10:wc<=1000?7:4;
  var parseRate=Math.max(35,Math.min(96,Math.round(48+secFound*5+(nums>0?8:0)+(wc>=200?8:0)+(spellFound.length? -6:0)+(hasEmoji? -8:0))));
  addCat("3. Content — 25 pts",[
   chk("ATS parse rate — "+parseRate+"%",Math.round(parseRate/100*6),6,"Use simple headings, a simple font, and avoid tables / columns."),
@@ -264,11 +264,18 @@ function checkCV(){
  var titles=(cv.match(/(executive|officer|manager|senior|lead|head|assistant|junior)/gi)||[]).length;
  var leadWords=(cv.match(/led|managed|trained|supervised|team/gi)||[]).length;
  addCat("7. Seniority & Impact — 5 pts",[
-  chk("Career progression",titles>=2?2:0,2,"Show job titles in order, with growing responsibility."),
+  chk("Career progression",titles>=3?2:titles>=2?1:0,2,"Only one job title found — show growth across 2+ roles, or more detail in one role."),
   chk("Skills evidence",hardFound.length>=5?2:1,2,"Do not just list skills — show where you used them."),
   chk("Leadership signals",leadWords>=2?1:0,1,"Add team lead, training or supervision experience if you have it.")
  ]);
- var total=Math.round(total/maxTotal*100);
+ // Depth penalties — a short, thin CV must not score high even if its sections exist
+ var depthPenalty=0;
+ if(wc<200) depthPenalty+=8;
+ if(bullets.length<4) depthPenalty+=5;
+ var jobCount=(cv.match(/\|\s*(19|20)\d{2}|Present|Jan |Feb |Mar |Apr |May |Jun |Jul |Aug |Sep |Oct |Nov |Dec /g)||[]).length;
+ if(jobCount<2) depthPenalty+=3;
+ if(!/accomplishment|achievement/i.test(cv)) depthPenalty+=2;
+ var total=Math.max(0,Math.round(total/maxTotal*100)-depthPenalty);
  var contentQ=Math.round(cats[2].items.reduce(function(a,x){return a+x.score;},0)/cats[2].items.reduce(function(a,x){return a+x.max;},0)*100);
  document.getElementById("result").style.display="block";
  document.getElementById("scoreNum").textContent=total;
