@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS CV Checker Bangladesh | Free CV Score Check - Easy CV BD</title>
+<meta name="description" content="Free ATS CV Checker Bangladesh. Paste your CV, get ATS score 0-100, keyword match, missing sections and fixes. No login, no upload to server.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#f2f5fb;color:#1a2333;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 40px}
+.hero{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border-radius:18px;padding:26px 20px;text-align:center}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:99px;font-size:13px;margin-bottom:10px}
+.hero h1{font-size:26px;line-height:1.25}
+.hero p{opacity:.95;margin-top:8px;font-size:15px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p.sub{color:#5b6b82;font-size:14px;margin-bottom:12px}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
+textarea{width:100%;min-height:180px;padding:12px;border:2px solid #dbe4f0;border-radius:12px;font-size:15px;font-family:inherit;resize:vertical}
+textarea:focus{outline:none;border-color:#2563eb}
+textarea.jd{min-height:110px}
+.row{display:grid;grid-template-columns:1fr;gap:10px}
+.btn{min-height:52px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:10px}
+.btn-primary{background:#f59e0b;color:#1a2333}
+.btn-blue{background:#2563eb;color:#fff}
+.btn-ghost{background:#eef2f7;color:#1a2333}
+.btn-small{width:auto;padding:10px 14px;min-height:44px;font-size:14px;margin:6px 6px 0 0}
+.fileline{font-size:13px;color:#5b6b82;margin-top:8px}
+.score-wrap{display:none;text-align:center}
+.score-circle{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.score-circle b{font-size:44px;line-height:1}
+.score-circle span{font-size:13px;font-weight:600}
+.verdict{font-size:18px;font-weight:800;margin-top:8px}
+.bars{margin-top:14px;text-align:left}
+.bar-row{margin:10px 0}
+.bar-row .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.bar{height:10px;background:#e5eaf2;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:#2563eb}
+.checks{text-align:left;margin-top:14px}
+.check{padding:10px 12px;border-radius:10px;margin:8px 0;font-size:14px}
+.ok{background:#e8f7ee}
+.bad{background:#fdecea}
+.warn{background:#fff4d6}
+.tag{display:inline-block;background:#eef2ff;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+.miss{background:#fdecea;color:#b91c1c}
+.tips{text-align:left}
+.tips li{margin:8px 0 8px 18px;font-size:14px}
+.how{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.step{background:#f8fafc;border:1px solid #e5eaf2;border-radius:12px;padding:12px;font-size:14px}
+.step b{font-size:22px}
+@media(min-width:640px){.row{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:32px}}
+@media print{.hero,.card.formcard,.howcard{display:none}.score-wrap{display:block!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<div class="badge">✨ Easy CV BD • Free Tool • No Login</div>
+<h1>ATS CV Checker Bangladesh</h1>
+<p>আপনার CV টা ATS (Applicant Tracking System) এ পাশ করবে কিনা, এখনই চেক করুন — স্কোর, keyword match, আর কি ঠিক করতে হবে, সব বাংলায়।</p>
+</div>
+
+<div class="card howcard">
+<h2>কিভাবে ব্যবহার করবেন?</h2>
+<div class="how">
+<div class="step"><b>1️⃣</b><br>আপনার CV এর লেখা কপি করে নিচের বড় বক্সে paste করুন, অথবা PDF / TXT ফাইল upload করুন।</div>
+<div class="step"><b>2️⃣</b><br>যে চাকরির জন্য আবেদন করছেন, তার Job Description টাও paste করুন (না থাকলেও চলবে)।</div>
+<div class="step"><b>3️⃣</b><br><b>Check My CV</b> বাটনে চাপ দিন — স্কোর, missing keyword, আর ঠিক করার উপায় পেয়ে যাবেন।</div>
+</div>
+<p class="sub" style="margin-top:10px">⚠️ আপনার CV কোথাও upload হয় না। সব হিসাব আপনার ফোন / কম্পিউটারেই হয়, সার্ভারে কিছু যায় না।</p>
+</div>
+
+<div class="card formcard">
+<h2>📄 আপনার CV লিখুন / Paste করুন</h2>
+<p class="sub">Word / PDF থেকে লেখা কপি করে এখানে paste করুন।</p>
+<label for="cvText">CV Text *</label>
+<textarea id="cvText" placeholder="এখানে আপনার পুরো CV এর লেখা paste করুন...&#10;&#10;যেমন:&#10;Md. Shahjahan&#10;Phone: 01XXXXXXXXX, Email: example@gmail.com&#10;Career Objective: ...&#10;Education: SSC, HSC, BBA...&#10;Experience: ...&#10;Skills: Excel, Communication..."></textarea>
+<div>
+<input type="file" id="cvFile" accept=".pdf,.txt" style="margin-top:10px">
+<span class="fileline">PDF / TXT ফাইল দিলে লেখা নিজে থেকে বসে যাবে।</span>
+</div>
+<div>
+<button class="btn btn-ghost btn-small" onclick="loadSample()">📋 Sample CV দিয়ে দেখুন</button>
+<button class="btn btn-ghost btn-small" onclick="clearAll()">🗑️ Clear</button>
+</div>
+
+<label for="jdText">💼 Job Description (ঐচ্ছিক, থাকলে স্কোর আরো সঠিক হবে)</label>
+<textarea id="jdText" class="jd" placeholder="এখানে চাকরির বিজ্ঞপ্তির লেখা paste করুন — যেমন: We need a Sales Executive with Excel, communication, 2 years experience..."></textarea>
+
+<button class="btn btn-primary" onclick="checkCV()">✅ Check My CV — ATS Score দেখুন</button>
+</div>
+
+<div class="card score-wrap" id="result">
+<h2>📊 আপনার ATS Score</h2>
+<div class="score-circle" id="scoreCircle"><b id="scoreNum">0</b><span>/ 100</span></div>
+<div class="verdict" id="verdict"></div>
+<p class="sub" id="verdictSub"></p>
+<div class="bars" id="bars"></div>
+<div class="checks" id="checks"></div>
+<div id="kwBox" style="text-align:left;margin-top:12px"></div>
+<div style="text-align:left;margin-top:12px"><h3 style="font-size:16px;margin-bottom:6px">🛠️ কি ঠিক করবেন?</h3><ul class="tips" id="tips"></ul></div>
+<button class="btn btn-blue" onclick="window.print()">🖨️ Report Print / PDF করুন</button>
+</div>
+
+<div class="card">
+<h2>❓ ATS কি? কেন দরকার?</h2>
+<p style="font-size:14px">বড় কোম্পানি, ব্যাংক, NGO তে শত শত CV আসে। প্রথমে একটা সফটওয়্যার (ATS) CV গুলো পড়ে, keyword, section, আর format দেখে ছেঁকে ফেলে। ATS এ পাশ না করলে আপনার CV মানুষের হাতেই যায় না। তাই CV তে সঠিক keyword, contact, education, experience, skills থাকা দরকার।</p>
+<h2 style="margin-top:16px">✅ ভালো CV তে যা থাকা দরকার</h2>
+<ul class="tips">
+<li>নাম, ফোন, ইমেইল উপরে, পরিষ্কার করে</li>
+<li>Career Objective / Summary 2-3 লাইন</li>
+<li>Education: SSC, HSC, Honours — বোর্ড, সাল, GPA/CGPA সহ</li>
+<li>Experience থাকলে সংখ্যা দিয়ে লিখুন — যেমন "৩০% বিক্রি বাড়িয়েছি"</li>
+<li>Skills: চাকরির বিজ্ঞপ্তিতে যা চেয়েছে, তাই লিখুন</li>
+<li>১-২ পাতা, সহজ ফন্ট, ছবি / টেবিল বেশি না</li>
+</ul>
+<p style="font-size:14px;margin-top:12px">CV বানাতে চাইলে: <a href="https://easycvbd.com/">Easy CV BD — https://easycvbd.com/</a></p>
+</div>
+
+</div>
+
+<script>
+const ACTION_VERBS=["led","managed","increased","improved","created","developed","achieved","reduced","trained","organized","handled","delivered","grew","built","designed","implemented","achieve","manage","lead","increase","improve","create","develop","পরিচালনা","বৃদ্ধি","তৈরি"];
+const SECTION_WORDS={
+ "Contact (ফোন / ইমেইল)":[/\b01[3-9]\d{8}\b/,/@/],
+ "Career Objective / Summary":[/career objective/i,/objective/i,/summary/i,/profile/i,/ক্যারিয়ার/i,/উদ্দেশ্য/i],
+ "Education (শিক্ষা)":[/education/i,/ssc/i,/hsc/i,/bachelor/i,/honours/i,/masters/i,/cgpa/i,/gpa/i,/শিক্ষা/i],
+ "Experience (অভিজ্ঞতা)":[/experience/i,/work/i,/job/i,/intern/i,/অভিজ্ঞতা/i,/চাকরি/i],
+ "Skills (দক্ষতা)":[/skill/i,/excel/i,/computer/i,/communication/i,/language/i,/দক্ষতা/i],
+ "Training / Certificate":[/training/i,/certificate/i,/course/i,/প্রশিক্ষণ/i]
+};
+function words(t){return t.trim().split(/\s+/).filter(Boolean).length}
+function loadSample(){
+document.getElementById('cvText').value=`Md. Shahjahan\nPhone: 01816739883, Email: shahjahan@example.com, Dhaka\n\nCareer Objective: To work as a Sales Executive where I can use my communication and Excel skills.\n\nEducation:\nSSC - 2018, GPA 4.50, Dhaka Board\nHSC - 2020, GPA 4.80, Dhaka Board\nBBA - 2024, CGPA 3.40, National University\n\nExperience:\nSales Executive, ABC Distribution Ltd., Dhaka | 2023 - Present\n- Managed 50 retail outlets and increased sales by 20%\n- Trained 3 new team members\n\nSkills: Microsoft Excel, Communication, Customer Service, Bangla, English\n\nTraining: Digital Marketing Course, 2023`;
+document.getElementById('jdText').value=`We need a Sales Executive with Microsoft Excel, communication, customer service, 2 years experience, sales target achievement.`;
+window.scrollTo({top:document.querySelector('.formcard').offsetTop,behavior:'smooth'});
+}
+function clearAll(){document.getElementById('cvText').value='';document.getElementById('jdText').value='';document.getElementById('result').style.display='none';}
+document.getElementById('cvFile').addEventListener('change',async e=>{
+ const f=e.target.files[0]; if(!f) return;
+ if(f.name.toLowerCase().endsWith('.txt')){document.getElementById('cvText').value=await f.text(); return;}
+ if(f.name.toLowerCase().endsWith('.pdf')){
+  try{
+   const buf=await f.arrayBuffer();
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+   let out='';
+   for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();out+=c.items.map(x=>x.str).join(' ')+'\n';}
+   document.getElementById('cvText').value=out.trim()||'PDF থেকে লেখা পড়া যায়নি। PDF টা খুলে লেখা কপি করে paste করুন।';
+  }catch(err){alert('PDF পড়া যায়নি। লেখা কপি করে paste করুন।');}
+ }
+});
+function checkCV(){
+ const cv=document.getElementById('cvText').value.trim();
+ if(words(cv)<30){alert('CV এর লেখা খুব কম। পুরো CV paste করুন (কমপক্ষে ৩০ শব্দ)।');return;}
+ const jd=document.getElementById('jdText').value.trim();
+ const low=cv.toLowerCase();
+ let scores={}, checks=[], tips=[];
+ // Sections 30
+ let secFound=0, secTotal=0;
+ for(const [name,patterns] of Object.entries(SECTION_WORDS)){
+  secTotal++;
+  const found=patterns.some(r=>r.test(cv));
+  if(found){secFound++;checks.push(`<div class="check ok">✅ ${name} — আছে</div>`);}
+  else{checks.push(`<div class="check bad">❌ ${name} — নেই</div>`);tips.push(`${name} সেকশনটা যোগ করুন।`);}
+ }
+ scores['Section (Contact, Education, Experience, Skills)']=Math.round(secFound/secTotal*30);
+ // Length 20
+ const wc=words(cv);
+ let lenScore= wc<150?8 : wc<=800?20 : wc<=1200?14:8;
+ scores['CV Length ('+wc+' words)']=lenScore;
+ if(wc<150)tips.push('CV খুব ছোট। Education, Experience, Skills বিস্তারিত লিখুন।');
+ if(wc>1200)tips.push('CV খুব বড়। ১-২ পাতায় রাখুন, অপ্রয়োজনীয় লেখা বাদ দিন।');
+ // Keywords 30
+ let kwScore=15, kwHtml='', missing=[], foundKw=[];
+ if(jd){
+  const stop=new Set(['the','and','for','with','you','are','our','need','a','an','to','of','in','we','is','will','have','has','this','that','from','job','work','candidate','should','must','years','year']);
+  const jdWords=[...new Set(jd.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!stop.has(w)))];
+  const relevant=jdWords.slice(0,25);
+  relevant.forEach(w=>{ if(low.includes(w)) foundKw.push(w); else missing.push(w); });
+  kwScore=relevant.length?Math.round(foundKw.length/relevant.length*30):15;
+  kwHtml=`<h3 style="font-size:16px">🔑 Job Description Keyword Match</h3><p style="font-size:14px">${foundKw.length} / ${relevant.length} keyword মিলেছে।</p><div style="margin-top:6px">${foundKw.map(w=>`<span class="tag">✓ ${w}</span>`).join('')}${missing.slice(0,15).map(w=>`<span class="tag miss">✕ ${w}</span>`).join('')}</div>`;
+  if(missing.length) tips.push('Job Description এ থাকা এই keyword গুলো CV তে যোগ করুন: '+missing.slice(0,8).join(', ')+'.');
+ } else {
+  kwHtml=`<h3 style="font-size:16px">🔑 Job Description Keyword Match</h3><p style="font-size:14px">Job Description দেননি, তাই এই অংশে মাঝামাঝি স্কোর দেওয়া হয়েছে। JD দিলে আরো সঠিক স্কোর পাবেন।</p>`;
+  tips.push('যে চাকরির জন্য আবেদন করছেন, তার Job Description paste করলে keyword স্কোর আরো সঠিক হবে।');
+ }
+ scores['Keyword Match (Job Description)']=kwScore;
+ // Achievements 10
+ const hasNumber=/\d+\s?%|\d+\s?(ta|জন|টি|টা)|increased|achieved|reduced|improved|বৃদ্ধি|২০%|৩০%/.test(cv);
+ const verbCount=ACTION_VERBS.filter(v=>low.includes(v)).length;
+ let achScore=(hasNumber?6:0)+(verbCount>=2?4:verbCount>=1?2:0);
+ scores['Achievement / Action Words']=achScore;
+ if(!hasNumber)tips.push('Experience এ সংখ্যা দিয়ে লিখুন — যেমন "বিক্রি ২০% বাড়িয়েছি", "৫০টি দোকান দেখতাম"।');
+ if(verbCount<2)tips.push('Action word ব্যবহার করুন — Led, Managed, Increased, Improved, Created।');
+ // Format 10
+ let fmt=10;
+ if(/[^a-zA-Z0-9\s.,;:'()\-–—\/@%+&বাংলা-ঌ]/.test(cv)) {fmt-=3; tips.push('অদ্ভুত চিহ্ন / emoji CV তে ব্যবহার করবেন না, ATS পড়তে পারে না।');}
+ if(cv.split('\n').some(l=>l.length>200)){fmt-=2; tips.push('খুব লম্বা লাইন ভেঙে ছোট ছোট লাইনে লিখুন।');}
+ scores['Format (ATS Friendly)']=fmt;
+ const total=Math.min(100,Object.values(scores).reduce((a,b)=>a+b,0));
+ // render
+ document.getElementById('result').style.display='block';
+ document.getElementById('scoreNum').textContent=total;
+ const circ=document.getElementById('scoreCircle');
+ circ.style.background= total>=80?'#16a34a': total>=60?'#2563eb': total>=40?'#f59e0b':'#dc2626';
+ const v=document.getElementById('verdict');
+ if(total>=80){v.textContent='🎉 Excellent! ATS এ পাশ করার সম্ভাবনা অনেক বেশি।';}
+ else if(total>=60){v.textContent='👍 Good! কিছু ঠিক করলেই আরো ভালো হবে।';}
+ else if(total>=40){v.textContent='⚠️ Average — ঠিক না করলে ATS এ বাদ পড়তে পারেন।';}
+ else{v.textContent='❌ Weak — CV টা নতুন করে সাজাতে হবে।';}
+ document.getElementById('verdictSub').textContent='এই স্কোর একটা ধারণা দেয়, গ্যারান্টি নয়। আসল ATS সফটওয়্যার ভেদে ফলাফল আলাদা হতে পারে।';
+ document.getElementById('bars').innerHTML=Object.entries(scores).map(([k,val])=>{
+   const max=k.includes('Section')?30:k.includes('Keyword')?30:k.includes('Length')?20:10;
+   return `<div class="bar-row"><div class="lbl"><span>${k}</span><span>${val} / ${max}</span></div><div class="bar"><i style="width:${val/max*100}%"></i></div></div>`;
+ }).join('');
+ document.getElementById('checks').innerHTML=checks.join('');
+ document.getElementById('kwBox').innerHTML=kwHtml;
+ document.getElementById('tips').innerHTML=tips.length?tips.map(t=>`<li>${t}</li>`).join(''):'<li>সব ঠিক আছে! এখন CV টা PDF করে আবেদন করুন।</li>';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
