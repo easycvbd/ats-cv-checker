@@ -3,283 +3,295 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free ATS Resume Checker | 27 Checks - Easy CV BD</title>
-<meta name="description" content="Free ATS Resume Checker Bangladesh. 27 checks in 7 categories: ATS essentials, sections, content, job tailoring, red flags, bias, seniority. PDF & DOCX, max 2MB.">
+<title>ATS Resume Checker — Free, 27 Checks | Easy CV BD</title>
+<meta name="description" content="Professional ATS Resume Checker for Bangladesh. Upload PDF or DOCX, get a realistic score, parse rate, keyword match and a step-by-step fix list. Free, no login.">
 <style>
+:root{--blue:#1d4ed8;--blue2:#2563eb;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--green:#16a34a;--amber:#d97706;--red:#dc2626}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#f2f5fb;color:#1a2333;line-height:1.6}
-.wrap{max-width:960px;margin:0 auto;padding:14px 14px 40px}
-.hero{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;border-radius:18px;padding:28px 20px;text-align:center}
-.hero h1{font-size:27px;line-height:1.25}
-.hero p{opacity:.95;margin-top:8px;font-size:15px}
-.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:99px;font-size:13px;margin-bottom:10px}
-.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card h2{font-size:18px;margin-bottom:6px}
-.sub{color:#5b6b82;font-size:14px}
-.drop{border:2px dashed #2563eb;border-radius:16px;padding:26px 16px;text-align:center;background:#f8fbff;cursor:pointer;margin-top:12px}
-.drop.drag{border-color:#f59e0b;background:#fff8e6}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:#f6f8fc;color:var(--ink);line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 14px}
+.logo{font-weight:900;font-size:19px;color:var(--blue)}
+.logo span{color:var(--ink)}
+.pill{font-size:12px;font-weight:700;background:#e0eaff;color:var(--blue);border-radius:99px;padding:6px 12px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 22px;text-align:center}
+.hero h1{font-size:30px;line-height:1.2;letter-spacing:-.5px}
+.hero p{color:var(--mut);margin-top:10px;font-size:15px;max-width:640px;margin-left:auto;margin-right:auto}
+.steps{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.steps span{font-size:13px;font-weight:700;background:#f1f5f9;border-radius:99px;padding:7px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.card h2{font-size:18px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px}
+.drop{border:2px dashed #93c5fd;border-radius:16px;padding:28px 16px;text-align:center;background:#f8fbff;cursor:pointer;margin-top:14px}
+.drop.drag{border-color:var(--amber);background:#fffbeb}
 .drop b{font-size:17px}
-.drop p{color:#5b6b82;font-size:13px;margin-top:6px}
-label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
-textarea{width:100%;min-height:160px;padding:12px;border:2px solid #dbe4f0;border-radius:12px;font-size:15px;font-family:inherit;resize:vertical}
+.drop p{color:var(--mut);font-size:13px;margin-top:6px}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;padding:12px;border:1.5px solid #dbe4f0;border-radius:12px;font-size:15px;font-family:inherit}
+textarea{min-height:170px;resize:vertical}
 textarea.jd{min-height:100px}
-input[type=text]{width:100%;padding:12px;border:2px solid #dbe4f0;border-radius:12px;font-size:15px}
-.btn{min-height:52px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:12px}
-.btn-primary{background:#f59e0b;color:#1a2333}
-.btn-blue{background:#2563eb;color:#fff}
-.btn-ghost{background:#eef2f7;color:#1a2333}
-.btn-small{width:auto;padding:10px 14px;min-height:44px;font-size:14px;margin:6px 6px 0 0}
-.score-wrap{display:none}
-.score-top{display:grid;grid-template-columns:1fr;gap:12px;text-align:center}
-.score-circle{width:150px;height:150px;border-radius:50%;margin:8px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900}
-.score-circle b{font-size:44px;line-height:1}
-.tier{background:#f8fafc;border:1px solid #e5eaf2;border-radius:12px;padding:12px;font-size:14px}
-.tier b{font-size:20px}
-.verdict{font-size:18px;font-weight:800;margin-top:8px}
-.cat{margin-top:16px;border:1px solid #e5eaf2;border-radius:12px;overflow:hidden}
-.cat-head{display:flex;justify-content:space-between;padding:12px 14px;background:#f8fafc;font-weight:800;font-size:15px;cursor:pointer}
-.cat-body{padding:6px 14px 12px}
-.check{padding:9px 10px;border-radius:10px;margin:7px 0;font-size:14px}
+textarea:focus,input:focus{outline:none;border-color:var(--blue2)}
+.btn{min-height:54px;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;width:100%;margin-top:14px}
+.btn-primary{background:#f59e0b;color:#111827}
+.btn-blue{background:var(--blue2);color:#fff}
+.btn-ghost{background:#eef2f7;color:var(--ink)}
+.btn-small{width:auto;padding:10px 14px;min-height:44px;font-size:14px;margin:8px 8px 0 0}
+.result{display:none}
+.gauge-wrap{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;text-align:center}
+.gauge{position:relative;width:170px;height:170px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .num b{font-size:46px;line-height:1}
+.gauge .num span{font-size:13px;color:var(--mut)}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left}
+.stat b{font-size:22px}
+.stat .bar{height:9px;background:#e5eaf2;border-radius:99px;overflow:hidden;margin-top:8px}
+.stat .bar i{display:block;height:100%;background:var(--blue2)}
+.verdict{font-size:19px;font-weight:800;margin-top:10px}
+.note{font-size:13px;color:var(--mut);background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-top:12px;text-align:left}
+.cat{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cat-head{display:flex;justify-content:space-between;gap:10px;padding:13px 14px;background:#f8fafc;font-weight:800;font-size:15px;cursor:pointer}
+.cat-head small{color:var(--mut);font-weight:600}
+.cat-body{padding:4px 14px 12px}
+.check{padding:10px 12px;border-radius:10px;margin:8px 0;font-size:14px}
+.check small{display:block;color:var(--mut);margin-top:2px}
 .ok{background:#e8f7ee}.bad{background:#fdecea}.warn{background:#fff4d6}
-.check small{display:block;color:#5b6b82}
 .tag{display:inline-block;background:#eef2ff;color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;margin:3px 4px 3px 0}
 .miss{background:#fdecea;color:#b91c1c}
-.bar{height:10px;background:#e5eaf2;border-radius:99px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#2563eb}
 .tips li{margin:8px 0 8px 18px;font-size:14px}
-.grid2{display:grid;grid-template-columns:1fr;gap:10px}
-.step{background:#f8fafc;border:1px solid #e5eaf2;border-radius:12px;padding:12px;font-size:14px}
-@media(min-width:640px){.score-top{grid-template-columns:150px 1fr 1fr;align-items:center}.grid2{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
-@media print{.formcard,.howcard{display:none}.score-wrap{display:block!important}}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.box b{font-size:15px}
+@media(min-width:680px){.gauge-wrap{grid-template-columns:180px 1fr 1fr}.grid2{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}}
+@media print{.formcard,.howcard,.top{display:none}.result{display:block!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 </head>
 <body>
 <div class="wrap">
+<div class="top"><div class="logo">Easy CV BD <span>• ATS Checker</span></div><div class="pill">FREE • NO LOGIN • 27 CHECKS</div></div>
+
 <div class="hero">
-<div class="badge">✨ Easy CV BD • Free • 27 Checks</div>
-<h1>Is your resume good enough?</h1>
-<p>Free ATS Resume Checker — 27 ta check, 7 ta category te. Content, layout, keyword, red flag, bias — sob ek jaigai. PDF &amp; DOCX, max 2MB.</p>
-<p style="font-size:13px;margin-top:8px;opacity:.9">We never share your data. Sob hisab apnar phone / computer ei hoy.</p>
+<h1>Is your resume good enough for ATS?</h1>
+<p>Upload your CV and get a realistic, honest score — not 98 for an average CV. We check parsing, sections, keywords, writing quality, red flags and seniority, then tell you exactly what to fix first.</p>
+<div class="steps"><span>1. Upload PDF / DOCX</span><span>2. Add Job Description</span><span>3. Get Score + Fix List</span></div>
 </div>
 
 <div class="card formcard">
-<h2>📄 Drop your resume here or choose a file</h2>
+<h2>Upload your resume</h2>
+<p class="sub">PDF &amp; DOCX only • Max 2MB • Your file never leaves your device.</p>
 <div class="drop" id="drop" onclick="document.getElementById('cvFile').click()">
-<b>⬆️ PDF / DOCX file drop korun, ba click kore choose korun</b>
-<p>PDF &amp; DOCX only • Max 2MB • <span id="fileInfo">kono file choose kora hoyni</span></p>
+<b>Drop your resume here, or click to choose a file</b>
+<p id="fileInfo">No file chosen yet</p>
 <input type="file" id="cvFile" accept=".pdf,.docx,.txt" hidden>
 </div>
-<label for="cvText">Ba CV er lekha paste korun</label>
-<textarea id="cvText" placeholder="CV er pura lekha ekhane paste korun..."></textarea>
+<label for="cvText">Or paste your CV text</label>
+<textarea id="cvText" placeholder="Paste your full CV here..."></textarea>
 <div>
-<button class="btn btn-ghost btn-small" onclick="loadSample()">📋 Sample CV diye test korun</button>
-<button class="btn btn-ghost btn-small" onclick="clearAll()">🗑️ Clear</button>
+<button class="btn btn-ghost btn-small" type="button" onclick="loadSample()">Sample CV — test it</button>
+<button class="btn btn-ghost btn-small" type="button" onclick="clearAll()">Clear</button>
 </div>
-<label for="jdTitle">💼 Job Title (je chakrir jonno apply korchen)</label>
-<input type="text" id="jdTitle" placeholder="যেমন: Sales Executive, Bank Officer, Teacher...">
-<label for="jdText">Job Description paste korun (thakle score aro sothik hobe)</label>
-<textarea id="jdText" class="jd" placeholder="Chakrir biggoptir lekha paste korun..."></textarea>
-<label for="liUrl">🔗 LinkedIn / Portfolio link (thakle)</label>
+<label for="jdTitle">Job title you are applying for</label>
+<input type="text" id="jdTitle" placeholder="e.g. Sales Executive, Bank Officer, Teacher">
+<label for="jdText">Job description (paste it — score becomes much more accurate)</label>
+<textarea id="jdText" class="jd" placeholder="Paste the job post here..."></textarea>
+<label for="liUrl">LinkedIn / portfolio link (optional)</label>
 <input type="text" id="liUrl" placeholder="https://www.linkedin.com/in/yourname">
-<button class="btn btn-primary" onclick="checkCV()">✅ Check My Resume — 27 Checks chalao</button>
+<button class="btn btn-primary" type="button" onclick="checkCV()">Check My Resume</button>
+<p class="sub" style="margin-top:10px">Honest scoring: a short, 1-job CV with generic skills will score around 60–75, not 95+. A strong, tailored CV with quantified achievements scores 80+.</p>
 </div>
 
-<div class="card score-wrap" id="result">
-<h2>📊 Apnar Resume Score</h2>
-<div class="score-top">
-<div class="score-circle" id="scoreCircle"><b id="scoreNum">0</b><span>/ 100</span></div>
-<div class="tier"><b id="parseRate">0%</b><br>ATS Parse Rate<br><span class="sub">ATS apnar CV er koto % bujhte parlo</span><div class="bar"><i id="parseBar" style="width:0%"></i></div></div>
-<div class="tier"><b id="contentScore">0 / 100</b><br>Content Quality<br><span class="sub">Achievement, lekhar man, red flag</span><div class="bar"><i id="contentBar" style="width:0%"></i></div></div>
+<div class="card result" id="result">
+<h2>Your Resume Report</h2>
+<div class="gauge-wrap">
+<div class="gauge">
+<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="72" fill="none" stroke="#e5eaf2" stroke-width="13"/><circle id="gaugeArc" cx="85" cy="85" r="72" fill="none" stroke="#2563eb" stroke-width="13" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="452"/></svg>
+<div class="num"><b id="scoreNum">0</b><span>out of 100</span></div>
+</div>
+<div class="stat"><b id="parseRate">0%</b> — ATS Parse Rate<div class="bar"><i id="parseBar" style="width:0%"></i></div><span class="sub">How much of your CV an ATS can actually read and understand.</span></div>
+<div class="stat"><b id="contentScore">0 / 100</b> — Content Quality<div class="bar"><i id="contentBar" style="width:0%"></i></div><span class="sub">Achievements, writing quality, evidence and red flags.</span></div>
 </div>
 <div class="verdict" id="verdict" style="text-align:center"></div>
 <p class="sub" id="verdictSub" style="text-align:center"></p>
+<div class="note"><b>Important:</b> No tool can give a real ATS score — every company's ATS is different. This is a realistic estimate based on parsing + 27 checks. Use it to fix the weakest parts first, then re-check.</div>
 <div id="cats"></div>
-<div style="margin-top:14px"><h3>🔑 Hard &amp; Soft Skills Match</h3><div id="kwBox"></div></div>
-<div style="margin-top:14px"><h3>✍️ AI Rewrite Suggestion (nijer moto kore likhun)</h3><div id="rewriteBox" class="sub" style="font-size:14px"></div></div>
-<div style="margin-top:14px"><h3>🛠️ Action Tasklist — ki thik korben?</h3><ul class="tips" id="tips"></ul></div>
-<button class="btn btn-blue" onclick="window.print()">🖨️ Report Print / PDF korun</button>
+<div style="margin-top:16px"><h3>Skills Match</h3><div id="kwBox"></div></div>
+<div style="margin-top:16px"><h3>Rewrite This Bullet — Before / After</h3><div id="rewriteBox" class="box"></div></div>
+<div style="margin-top:16px"><h3>Fix First — Priority Tasklist</h3><ol class="tips" id="tips" style="list-style:decimal"></ol></div>
+<button class="btn btn-blue" type="button" onclick="window.print()">Download / Print Report (PDF)</button>
 </div>
 
 <div class="card howcard">
-<h2>27 ta check — 7 ta category te ki ki dekha hoy?</h2>
+<h2>What we check — 27 checks, 7 categories</h2>
 <div class="grid2">
-<div class="step"><b>1. ATS Essentials</b><br>File format &amp; size, ATS-friendly design, professional email, header links, file name, dates &amp; links consistency</div>
-<div class="step"><b>2. Resume Sections</b><br>Essential sections, contact information, section order</div>
-<div class="step"><b>3. Content</b><br>ATS parse rate, quantifying impact, repetition, spelling &amp; grammar, bullet length &amp; consistency</div>
-<div class="step"><b>4. Job Tailoring</b><br>Hard skills match, soft skills match, action verbs, tailored job title</div>
-<div class="step"><b>5. Recruiter Red Flags</b><br>Credibility, interview risk signals, peer benchmarking, LinkedIn profile match</div>
-<div class="step"><b>6. Bias &amp; Discrimination</b><br>Age &amp; date bias, employment gaps</div>
-<div class="step"><b>7. Seniority &amp; Impact</b><br>Career progression, skills evidence, leadership signals</div>
+<div class="box"><b>1. ATS Essentials (20 pts)</b><br>File format &amp; size, ATS-friendly design, professional email, header links, file name, date consistency</div>
+<div class="box"><b>2. Resume Sections (15 pts)</b><br>Essential sections, contact information, section order</div>
+<div class="box"><b>3. Content (25 pts)</b><br>Parse rate, quantifying impact, repetition, spelling &amp; grammar, bullet length</div>
+<div class="box"><b>4. Job Tailoring (20 pts)</b><br>Hard skills, soft skills, action verbs, tailored job title</div>
+<div class="box"><b>5. Red Flags (10 pts)</b><br>Credibility, interview risk, peer benchmarking, LinkedIn match</div>
+<div class="box"><b>6. Bias &amp; Gaps (5 pts)</b><br>Age / date bias, employment gaps</div>
+<div class="box"><b>7. Seniority &amp; Impact (5 pts)</b><br>Career progression, skills evidence, leadership</div>
 </div>
-<p class="sub" style="margin-top:10px">Mone rakhben: kono tool ei asol ATS score dite pare na. Eta ekta dharonar score — parse rate ar content quality er upor vitti kore. 80+ hole beshir vag khetre valo dhora hoy.</p>
 </div>
 
 <div class="card">
-<h2>❓ Frequently Asked Questions</h2>
-<p style="font-size:14px"><b>Resume checker ki?</b><br>CV er format, keyword, spelling, ar content check kore, ATS ar HR manager er chokhe kemon lagbe ta bole deyar tool.</p>
-<p style="font-size:14px;margin-top:10px"><b>Score kivabe barabo?</b><br>Experience e sonkha diye achievement likhun, JD er skill gulo CV te jog korun, spelling thik korun, PDF use korun.</p>
-<p style="font-size:14px;margin-top:10px"><b>ATS ki PDF porte pare?</b><br>Ha, beshir vag ATS PDF porte pare. Tobe text-based PDF hote hobe, sudhu chobi wala PDF na.</p>
-<p style="font-size:14px;margin-top:12px">CV banate: <a href="https://easycvbd.com/">Easy CV BD — https://easycvbd.com/</a></p>
+<h2>How to improve your score</h2>
+<ul class="tips">
+<li>Write achievements with numbers — "increased sales by 20%", "managed 50 outlets".</li>
+<li>Copy the exact skills from the job post into your CV — naturally, not as a list dump.</li>
+<li>Keep it 1–2 pages, 300–700 words for most jobs, with clear headings.</li>
+<li>Use a text-based PDF. A photo-only / scanned CV scores very low.</li>
+<li>Fix spelling, remove buzzwords like "hardworking, dynamic" without proof.</li>
+</ul>
+<p style="font-size:14px;margin-top:12px">Build a CV: <a href="https://easycvbd.com/">Easy CV BD — https://easycvbd.com/</a></p>
 </div>
 </div>
 
 <script>
-const HARD=["excel","ms excel","microsoft excel","communication","sales","marketing","accounting","tally","photoshop","python","java","javascript","data entry","customer service","leadership","teamwork","problem solving","time management","english","bangla","typing","digital marketing","seo","facebook ads","google ads","banking","audit","hr","human resource","teaching","nursing","driving","garments","merchandising","supply chain","logistics"];
-const SOFT=["communication","teamwork","leadership","problem solving","time management","adaptability","creativity","hardworking","honest","punctual","discipline","positive attitude"];
-const VERBS=["led","managed","increased","improved","created","developed","achieved","reduced","trained","organized","handled","delivered","grew","built","designed","implemented","launched","supervised"];
-const BUZZ=["hardworking","hard working","dynamic","motivated","passionate","team player","quick learner","detail-oriented","self-motivated","result-oriented"];
-const SPELL={"recieve":"receive","seperate":"separate","occured":"occurred","definately":"definitely","accomodate":"accommodate","enviroment":"environment","goverment":"government","experiance":"experience","comming":"coming","writting":"writing","graducation":"graduation","certifcate":"certificate","managment":"management","busness":"business","accademic":"academic"};
-let fileMeta={name:'',size:0,type:''};
-const drop=document.getElementById('drop');
-['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
-drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0]; if(f) handleFile(f);});
-document.getElementById('cvFile').addEventListener('change',e=>{if(e.target.files[0]) handleFile(e.target.files[0]);});
+var HARD=["excel","microsoft excel","communication","sales","marketing","accounting","tally","photoshop","python","java","javascript","data entry","customer service","leadership","teamwork","problem solving","time management","english","bangla","typing","digital marketing","seo","facebook ads","google ads","banking","audit","hr","teaching","nursing","driving","garments","merchandising","supply chain","logistics","photography","video editing"];
+var SOFT=["communication","teamwork","leadership","problem solving","time management","adaptability","creativity","punctual","discipline"];
+var VERBS=["led","managed","increased","improved","created","developed","achieved","reduced","trained","organized","handled","delivered","grew","built","designed","implemented","launched","supervised"];
+var BUZZ=["hardworking","hard working","dynamic","motivated","passionate","team player","quick learner","detail-oriented","self-motivated","result-oriented"];
+var SPELL={"recieve":"receive","seperate":"separate","occured":"occurred","definately":"definitely","accomodate":"accommodate","enviroment":"environment","goverment":"government","experiance":"experience","comming":"coming","writting":"writing","graducation":"graduation","certifcate":"certificate","managment":"management","busness":"business","accademic":"academic"};
+var fileMeta={name:"",size:0,type:""};
+var drop=document.getElementById("drop");
+["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag");});});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag");});});
+drop.addEventListener("drop",function(e){var f=e.dataTransfer.files[0]; if(f) handleFile(f);});
+document.getElementById("cvFile").addEventListener("change",function(e){if(e.target.files[0]) handleFile(e.target.files[0]);});
 async function handleFile(f){
- fileMeta={name:f.name,size:f.size,type:f.name.split('.').pop().toLowerCase()};
- document.getElementById('fileInfo').textContent=f.name+' ('+(f.size/1024).toFixed(0)+' KB)';
- if(f.size>2*1024*1024){alert('File 2MB er beshi. Choto file din.');return;}
- if(fileMeta.type==='txt'){document.getElementById('cvText').value=await f.text();return;}
- if(fileMeta.type==='pdf'){
-  try{const buf=await f.arrayBuffer();pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:buf}).promise;let out='';for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();out+=c.items.map(x=>x.str).join(' ')+'\n';}document.getElementById('cvText').value=out.trim()||'PDF theke lekha pora jayni. Lekha copy kore paste korun.';}catch(e){alert('PDF pora jayni. Lekha copy kore paste korun.');}
+ fileMeta={name:f.name,size:f.size,type:f.name.split(".").pop().toLowerCase()};
+ document.getElementById("fileInfo").textContent=f.name+" ("+Math.round(f.size/1024)+" KB)";
+ if(f.size>2*1024*1024){alert("File is over 2MB. Please use a smaller file.");return;}
+ if(fileMeta.type==="txt"){document.getElementById("cvText").value=await f.text();return;}
+ if(fileMeta.type==="pdf"){
+  try{var buf=await f.arrayBuffer();pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";var pdf=await pdfjsLib.getDocument({data:buf}).promise;var out="";for(var i=1;i<=pdf.numPages;i++){var p=await pdf.getPage(i);var c=await p.getTextContent();out+=c.items.map(function(x){return x.str;}).join(" ")+"\n";}document.getElementById("cvText").value=out.trim()||"Could not read text from this PDF. Copy the text and paste it instead.";}catch(e){alert("Could not read this PDF. Copy the text and paste it instead.");}
   return;}
- if(fileMeta.type==='docx'){
-  try{const buf=await f.arrayBuffer();const r=await mammoth.extractRawText({arrayBuffer:buf});document.getElementById('cvText').value=r.value.trim();}catch(e){alert('DOCX pora jayni. Lekha copy kore paste korun.');}
+ if(fileMeta.type==="docx"){
+  try{var b2=await f.arrayBuffer();var r=await mammoth.extractRawText({arrayBuffer:b2});document.getElementById("cvText").value=r.value.trim();}catch(e){alert("Could not read this DOCX. Copy the text and paste it instead.");}
   return;}
- alert('Sudhu PDF, DOCX, TXT cholbe.');
+ alert("Only PDF, DOCX or TXT files are supported.");
 }
 function loadSample(){
-document.getElementById('cvText').value=`Md. Shahjahan
-Phone: 01816739883, Email: shahjahan@example.com, Dhaka
-LinkedIn: https://www.linkedin.com/in/shahjahan
-
-Career Objective: To work as a Sales Executive where I can use my communication and Excel skills.
-
-Education:
-SSC - 2018, GPA 4.50, Dhaka Board
-HSC - 2020, GPA 4.80, Dhaka Board
-BBA - 2024, CGPA 3.40, National University
-
-Experience:
-Sales Executive, ABC Distribution Ltd., Dhaka | Jan 2023 - Present
-- Managed 50 retail outlets and increased sales by 20%
-- Trained 3 new team members and handled customer service
-
-Skills: Microsoft Excel, Communication, Customer Service, Teamwork, Time Management
-Training: Digital Marketing Course, 2023`;
-document.getElementById('jdTitle').value='Sales Executive';
-document.getElementById('jdText').value=`We need a Sales Executive with Microsoft Excel, communication, customer service, teamwork, 2 years experience, sales target achievement.`;
-document.getElementById('liUrl').value='https://www.linkedin.com/in/shahjahan';
+document.getElementById("cvText").value="Md. Shahjahan\nPhone: 01816739883, Email: shahjahan@example.com, Dhaka\nLinkedIn: https://www.linkedin.com/in/shahjahan\n\nCareer Objective: To work as a Sales Executive where I can use my communication and Excel skills.\n\nEducation:\nSSC - 2018, GPA 4.50, Dhaka Board\nHSC - 2020, GPA 4.80, Dhaka Board\nBBA - 2024, CGPA 3.40, National University\n\nExperience:\nSales Executive, ABC Distribution Ltd., Dhaka | Jan 2023 - Present\n- Managed 50 retail outlets and increased sales by 20%\n- Trained 3 new team members and handled customer service\n\nSkills: Microsoft Excel, Communication, Customer Service, Teamwork, Time Management\nTraining: Digital Marketing Course, 2023";
+document.getElementById("jdTitle").value="Sales Executive";
+document.getElementById("jdText").value="We need a Sales Executive with Microsoft Excel, communication, customer service, teamwork, 2 years experience, sales target achievement.";
+document.getElementById("liUrl").value="https://www.linkedin.com/in/shahjahan";
 }
-function clearAll(){['cvText','jdText','jdTitle','liUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('result').style.display='none';document.getElementById('fileInfo').textContent='kono file choose kora hoyni';}
-function words(t){return t.trim().split(/\s+/).filter(Boolean).length}
+function clearAll(){["cvText","jdText","jdTitle","liUrl"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("result").style.display="none";document.getElementById("fileInfo").textContent="No file chosen yet";fileMeta={name:"",size:0,type:""};}
+function words(t){return t.trim().split(/\s+/).filter(Boolean).length;}
 function checkCV(){
- const cv=document.getElementById('cvText').value.trim();
- if(words(cv)<30){alert('CV er lekha khub kom. Pura CV paste korun (kompokkhe 30 shobdo).');return;}
- const jd=document.getElementById('jdText').value.trim();
- const jdTitle=document.getElementById('jdTitle').value.trim();
- const li=document.getElementById('liUrl').value.trim();
- const low=cv.toLowerCase(); const wc=words(cv);
- const cats=[]; let tips=[]; let totalScore=0, maxScore=0;
- function addCat(name, items){cats.push({name,items}); items.forEach(it=>{maxScore+=it.max; totalScore+=it.score;});}
- function chk(name,ok,score,max,fix){return {name,status:ok?'ok':(score>0?'warn':'bad'),score,max,fix:ok?'':fix};}
- // 1 ATS Essentials (6 checks)
- const emailMatch=cv.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}/);
- const profEmail=emailMatch && !/cute|cool|hot|sexy|king|queen|boss|rock|love|angel|princess|badboy/i.test(emailMatch[0]);
- const fileOk=!fileMeta.name || (['pdf','docx'].includes(fileMeta.type) && fileMeta.size<=2*1024*1024);
- const sizeOk=!fileMeta.name || fileMeta.size<=2*1024*1024;
- addCat('1. ATS Essentials',[
-  chk('File format & size',fileOk,fileOk?4:0,4,'PDF ba DOCX din, max 2MB.'),
-  chk('ATS-friendly design',!/😀|🙏|🎉|✨|⭐|🔥|💼|📞|📧/.test(cv),!/😀|🙏|🎉|✨|⭐|🔥|💼|📞|📧/.test(cv)?3:0,3,'Emoji / icon CV te use korben na, ATS porte pare na.'),
-  chk('Professional email address',!!profEmail,profEmail?3:0,3,'Professional email use korun — jemon firstname.lastname@gmail.com'),
-  chk('Header links compliance',/linkedin\.com|github\.com|portfolio|behance/i.test(cv)||li.includes('linkedin'),(/linkedin\.com|github\.com/i.test(cv)||li.includes('linkedin'))?3:1,3,'LinkedIn link CV te jog korun.'),
-  chk('Resume file name',!fileMeta.name||/cv|resume/i.test(fileMeta.name),!fileMeta.name?2:(/cv|resume/i.test(fileMeta.name)?3:1),3,'File er naam rakhun: YourName_CV.pdf'),
-  chk('Dates & links consistency',/(19|20)\d{2}/.test(cv),/(19|20)\d{2}/.test(cv)?3:0,3,'Sob job / education e sal likhun, ek format e.')
+ var cv=document.getElementById("cvText").value.trim();
+ if(words(cv)<30){alert("Your CV text is too short. Please paste your full CV (at least 30 words).");return;}
+ var jd=document.getElementById("jdText").value.trim();
+ var jdTitle=document.getElementById("jdTitle").value.trim();
+ var li=document.getElementById("liUrl").value.trim();
+ var low=cv.toLowerCase(); var wc=words(cv);
+ var cats=[]; var tips=[]; var total=0, maxTotal=0;
+ function addCat(name,items){cats.push({name:name,items:items}); items.forEach(function(it){maxTotal+=it.max; total+=it.score;});}
+ function chk(name,score,max,fix){var s=score>=max?"ok":(score>0?"warn":"bad"); return {name:name,status:s,score:score,max:max,fix:fix||""};}
+ // 1 ATS Essentials — 20
+ var emailMatch=cv.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}/);
+ var profEmail=emailMatch && !/cute|cool|hot|sexy|king|queen|boss|rock|love|angel|princess|badboy/i.test(emailMatch[0]);
+ var hasEmoji=/😀|🙏|🎉|✨|⭐|🔥|💼|📞|📧/.test(cv);
+ var fileScore=!fileMeta.name?2:(["pdf","docx"].indexOf(fileMeta.type)>=0 && fileMeta.size<=2*1024*1024?4:0);
+ var nameScore=!fileMeta.name?1:(/cv|resume/i.test(fileMeta.name)?3:1);
+ addCat("1. ATS Essentials — 20 pts",[
+  chk("File format & size",fileScore,4,!fileMeta.name?"Upload a PDF or DOCX (max 2MB) for a full file check.":"Use PDF or DOCX, max 2MB."),
+  chk("ATS-friendly design",hasEmoji?0:3,3,"Do not use emoji or icons in your CV — ATS cannot read them."),
+  chk("Professional email",profEmail?3:0,3,"Use a professional email, e.g. firstname.lastname@gmail.com"),
+  chk("Header links (LinkedIn / portfolio)",(/linkedin\.com|github\.com/i.test(cv)||li.indexOf("linkedin")>=0)?3:0,3,"Add your LinkedIn link to your CV."),
+  chk("Resume file name",nameScore,3,"Name the file YourName_CV.pdf"),
+  chk("Dates in a consistent format",/(19|20)\d{2}/.test(cv)?4:0,4,"Add years to every job and education entry, in one format.")
  ]);
- // 2 Sections
- const secs=[['Contact',/@|01[3-9]\d{8}/],['Objective / Summary',/objective|summary|profile/i],['Education',/education|ssc|hsc|bachelor|honours|cgpa/i],['Experience',/experience|work|intern/i],['Skills',/skill/i]];
- const secFound=secs.filter(s=>s[1].test(cv)).length;
- addCat('2. Resume Sections',[
-  chk('Essential sections',secFound>=4,Math.round(secFound/5*5),5,'Contact, Objective, Education, Experience, Skills — 5 ta section e rakhun.'),
-  chk('Contact information',/@/.test(cv)&&/01[3-9]\d{8}/.test(cv),/@/.test(cv)&&/01[3-9]\d{8}/.test(cv)?4:1,4,'Phone + Email duita e upore likhun.'),
-  chk('Section order',/education/i.test(cv)&&/experience/i.test(cv),3,3,'Order thik rakhun: Contact → Summary → Education → Experience → Skills.')
+ // 2 Sections — 15
+ var secs=[["Contact",/@|01[3-9]\d{8}/],["Objective / Summary",/objective|summary|profile/i],["Education",/education|ssc|hsc|bachelor|honours|cgpa/i],["Experience",/experience|work|intern/i],["Skills",/skill/i]];
+ var secFound=secs.filter(function(s){return s[1].test(cv);}).length;
+ addCat("2. Resume Sections — 15 pts",[
+  chk("Essential sections ("+secFound+"/5)",Math.round(secFound/5*7),7,"Keep all 5: Contact, Objective, Education, Experience, Skills."),
+  chk("Contact information",/@/.test(cv)&&/01[3-9]\d{8}/.test(cv)?5:2,5,"Put both phone and email at the top."),
+  chk("Section order",/education/i.test(cv)&&/experience/i.test(cv)?3:1,3,"Order: Contact, Summary, Education, Experience, Skills.")
  ]);
- // 3 Content
- const nums=(cv.match(/\d+\s?%|\d+/g)||[]).length;
- const bullets=cv.split('\n').filter(l=>/^[-•*]/.test(l.trim()));
- const longBullets=bullets.filter(b=>words(b)>25).length;
- const repeated={}; low.split(/\s+/).forEach(w=>{if(w.length>4) repeated[w]=(repeated[w]||0)+1;});
- const mostRep=Object.entries(repeated).sort((a,b)=>b[1]-a[1])[0];
- const spellFound=Object.keys(SPELL).filter(w=>low.includes(w));
- const parseRate=Math.min(100,Math.round(55+secFound*6+(nums>0?10:0)+(words(cv)>150?10:0)-spellFound.length*3));
- addCat('3. Content',[
-  chk('ATS parse rate — '+parseRate+'%',parseRate>=80,Math.round(parseRate/100*6),6,'Simple heading, simple font, table / column kom use korun.'),
-  chk('Quantifying impact',nums>=3,nums>=3?5:nums>=1?3:0,5,'Achievement e sonkha din — "20% bikri bariyechi", "50 ta dokan".'),
-  chk('Repetition of words',!mostRep||mostRep[1]<=8,!mostRep||mostRep[1]<=8?3:1,3,mostRep?`"${mostRep[0]}" shobdota ${mostRep[1]} bar ache — koman.`:''),
-  chk('Spelling & grammar',spellFound.length===0,spellFound.length===0?4:1,4,spellFound.length?`Spelling thik korun: ${spellFound.map(w=>w+' → '+SPELL[w]).join(', ')}`:''),
-  chk('Bullet length & consistency',longBullets===0,longBullets===0?3:1,3,'Ekta bullet 1-2 line er beshi korben na.')
+ // 3 Content — 25 (strict on length)
+ var nums=(cv.match(/\d+\s?%|\d+/g)||[]).length;
+ var bullets=cv.split("\n").filter(function(l){return /^[-•*]/.test(l.trim());});
+ var longBullets=bullets.filter(function(b){return words(b)>25;}).length;
+ var rep={}; low.split(/\s+/).forEach(function(w){if(w.length>4) rep[w]=(rep[w]||0)+1;});
+ var mostRep=Object.keys(rep).map(function(k){return [k,rep[k]];}).sort(function(a,b){return b[1]-a[1];})[0];
+ var spellFound=Object.keys(SPELL).filter(function(w){return low.indexOf(w)>=0;});
+ var lenScore=wc<120?4:wc<200?7:wc<=700?10:wc<=1000?7:4;
+ var parseRate=Math.max(35,Math.min(96,Math.round(48+secFound*5+(nums>0?8:0)+(wc>=200?8:0)+(spellFound.length? -6:0)+(hasEmoji? -8:0))));
+ addCat("3. Content — 25 pts",[
+  chk("ATS parse rate — "+parseRate+"%",Math.round(parseRate/100*6),6,"Use simple headings, a simple font, and avoid tables / columns."),
+  chk("Quantified impact",nums>=4?6:nums>=2?4:nums>=1?2:0,6,"Add numbers to achievements — 'increased sales by 20%', 'managed 50 outlets'."),
+  chk("CV length — "+wc+" words",lenScore,10,wc<200?"Your CV is very short. Add detail to Experience, Education and Skills (aim for 300–700 words).":"Your CV is too long. Keep it to 1–2 pages."),
+  chk("Repetition",!mostRep||mostRep[1]<=8?2:0,2,mostRep&&mostRep[1]>8?'"'+mostRep[0]+'" appears '+mostRep[1]+' times — reduce it.':""),
+  chk("Spelling & grammar",spellFound.length===0?1:0,1,spellFound.length?"Fix spelling: "+spellFound.map(function(w){return w+" → "+SPELL[w];}).join(", "):"")
  ]);
- // 4 Job tailoring
- const hardFound=HARD.filter(s=>low.includes(s));
- const softFound=SOFT.filter(s=>low.includes(s));
- const verbFound=VERBS.filter(v=>low.includes(v));
- const jdLow=jd.toLowerCase();
- const jdSkills=HARD.filter(s=>jdLow.includes(s));
- const jdMatched=jdSkills.filter(s=>low.includes(s));
- addCat('4. Job Tailoring',[
-  chk('Hard skills match — '+(jdSkills.length?jdMatched.length+'/'+jdSkills.length:'—'),jdSkills.length===0||jdMatched.length>=jdSkills.length*0.6,jdSkills.length?Math.round(jdMatched.length/Math.max(1,jdSkills.length)*6):4,6,jdSkills.length?'Missing hard skill: '+jdSkills.filter(s=>!low.includes(s)).join(', '):'JD dile hard skill match aro sothik hobe.'),
-  chk('Soft skills match — '+softFound.length+' ta',softFound.length>=3,Math.min(4,softFound.length),4,'Soft skill jog korun: Communication, Teamwork, Leadership.'),
-  chk('Action verbs — '+verbFound.length+' ta',verbFound.length>=3,Math.min(4,verbFound.length),4,'Action verb use korun: Led, Managed, Increased, Improved.'),
-  chk('Tailored job title',!jdTitle||low.includes(jdTitle.toLowerCase().split(' ')[0]),!jdTitle?2:(low.includes(jdTitle.toLowerCase())?4:1),4,jdTitle?`CV er title / objective e "${jdTitle}" likhun.`:'')
+ // 4 Job Tailoring — 20
+ var hardFound=HARD.filter(function(s){return low.indexOf(s)>=0;});
+ var softFound=SOFT.filter(function(s){return low.indexOf(s)>=0;});
+ var verbFound=VERBS.filter(function(v){return low.indexOf(v)>=0;});
+ var jdLow=jd.toLowerCase();
+ var jdSkills=HARD.filter(function(s){return jdLow.indexOf(s)>=0;});
+ var jdMatched=jdSkills.filter(function(s){return low.indexOf(s)>=0;});
+ var hardScore=jdSkills.length?Math.round(jdMatched.length/Math.max(1,jdSkills.length)*8):4;
+ addCat("4. Job Tailoring — 20 pts",[
+  chk("Hard skills match"+(jdSkills.length?" — "+jdMatched.length+"/"+jdSkills.length:""),hardScore,8,jdSkills.length?"Missing from your CV: "+jdSkills.filter(function(s){return low.indexOf(s)<0;}).join(", "):"Paste a Job Description for an accurate hard-skills match."),
+  chk("Soft skills — "+softFound.length+" found",Math.min(4,softFound.length),4,"Add relevant soft skills: Communication, Teamwork, Leadership."),
+  chk("Action verbs — "+verbFound.length+" found",Math.min(4,verbFound.length),4,"Use action verbs: Led, Managed, Increased, Improved."),
+  chk("Tailored job title",!jdTitle?1:(low.indexOf(jdTitle.toLowerCase())>=0?4:1),4,jdTitle?"Put the job title '"+jdTitle+"' in your objective / title.":"")
  ]);
- // 5 Red flags
- const buzzFound=BUZZ.filter(b=>low.includes(b));
- const vague=/i am the best|best candidate|hardworking.*dynamic|100%|guaranteed/i.test(cv);
- addCat('5. Recruiter Red Flags',[
-  chk('Resume credibility',!vague&&buzzFound.length<=2,!vague&&buzzFound.length<=2?4:1,4,'"Best", "100%", "Guaranteed" er moto proman chara dabi likhben na.'),
-  chk('Interview risk signals',!/(fired|terminated|left.*job|quit)/i.test(cv),3,3,'Negative kotha CV te likhben na.'),
-  chk('Peer benchmarking',nums>=2,nums>=2?3:1,3,'Onnoder cheye alada hote achievement + sonkha din.'),
-  chk('LinkedIn profile match',!!li||/linkedin\.com/i.test(cv),!!li||/linkedin\.com/i.test(cv)?3:1,3,'LinkedIn profile link din, ar CV er sathe mil rakhun.')
+ // 5 Red Flags — 10
+ var buzzFound=BUZZ.filter(function(b){return low.indexOf(b)>=0;});
+ var vague=/i am the best|best candidate|100%|guaranteed/i.test(cv);
+ addCat("5. Recruiter Red Flags — 10 pts",[
+  chk("Credibility",!vague&&buzzFound.length<=2?4:1,4,"Do not write unproven claims like 'best' or '100%'. Show proof with numbers."),
+  chk("Interview risk signals",!/(fired|terminated)/i.test(cv)?2:0,2,"Do not put negative job history in your CV."),
+  chk("Peer benchmarking",nums>=3?2:0,2,"Stand out with quantified achievements, not just duties."),
+  chk("LinkedIn match",li||/linkedin\.com/i.test(cv)?2:0,2,"Add a LinkedIn link and keep it consistent with your CV.")
  ]);
- // 6 Bias
- const dob=/date of birth|dob|জন্ম/i.test(cv);
- const oldYear=(cv.match(/19[5-8]\d/g)||[]).length>0;
- const years=[...cv.matchAll(/\b(19|20)\d{2}\b/g)].map(m=>+m[0]).sort((a,b)=>a-b);
- let gap=false; for(let i=1;i<years.length;i++){ if(years[i]-years[i-1]>3) gap=true; }
- addCat('6. Bias & Discrimination',[
-  chk('Age & date bias',!dob&&!oldYear,!dob&&!oldYear?4:2,4,'Date of Birth, boyosh, chobi te boyosh bojha jay emon tottho na dilei valo (govt job chara).'),
-  chk('Employment gaps',!gap,!gap?4:2,4,gap?'Chakrir majhe boro gap thakle karon ta 1 line e likhun — porashona / training / family.':'')
+ // 6 Bias — 5
+ var dob=/date of birth|\bDob\b|জন্ম/i.test(cv);
+ var years=(cv.match(/\b(19|20)\d{2}\b/g)||[]).map(Number).sort(function(a,b){return a-b;});
+ var gap=false; for(var i=1;i<years.length;i++){if(years[i]-years[i-1]>3) gap=true;}
+ addCat("6. Bias & Employment Gaps — 5 pts",[
+  chk("Age / date bias",!dob?3:1,3,"Do not add Date of Birth unless a government job asks for it."),
+  chk("Employment gaps",!gap?2:1,2,gap?"A large gap is visible — explain it in one line (study / training / family).":"")
  ]);
- // 7 Seniority
- const titles=(cv.match(/(executive|officer|manager|senior|lead|head|assistant|junior)/gi)||[]).length;
- const leadWords=(cv.match(/led|managed|trained|supervised|team/gi)||[]).length;
- addCat('7. Seniority & Impact',[
-  chk('Career progression',titles>=2,titles>=2?3:1,3,'Job title gulo porpor unnoti dekhay kina check korun.'),
-  chk('Skills evidence',hardFound.length>=5,Math.min(4,hardFound.length),4,'Skill sudhu list korben na, experience e kivabe use korechen ta likhun.'),
-  chk('Leadership signals',leadWords>=2,leadWords>=2?3:1,3,'Team lead, training, supervision er kotha thakle likhun.')
+ // 7 Seniority — 5
+ var titles=(cv.match(/(executive|officer|manager|senior|lead|head|assistant|junior)/gi)||[]).length;
+ var leadWords=(cv.match(/led|managed|trained|supervised|team/gi)||[]).length;
+ addCat("7. Seniority & Impact — 5 pts",[
+  chk("Career progression",titles>=2?2:0,2,"Show job titles in order, with growing responsibility."),
+  chk("Skills evidence",hardFound.length>=5?2:1,2,"Do not just list skills — show where you used them."),
+  chk("Leadership signals",leadWords>=2?1:0,1,"Add team lead, training or supervision experience if you have it.")
  ]);
- const total=Math.round(totalScore/maxScore*100);
- document.getElementById('result').style.display='block';
- document.getElementById('scoreNum').textContent=total;
- document.getElementById('scoreCircle').style.background= total>=80?'#16a34a': total>=60?'#2563eb': total>=40?'#f59e0b':'#dc2626';
- document.getElementById('parseRate').textContent=parseRate+'%';
- document.getElementById('parseBar').style.width=parseRate+'%';
- const contentQ=Math.round((cats[2].items.reduce((a,i)=>a+i.score,0)/cats[2].items.reduce((a,i)=>a+i.max,0))*100);
- document.getElementById('contentScore').textContent=contentQ+' / 100';
- document.getElementById('contentBar').style.width=contentQ+'%';
- document.getElementById('verdict').textContent= total>=80?'🎉 Excellent! 80+ — beshir vag ATS e pash korar moto.': total>=60?'👍 Good! Kichu thik korlei aro valo hobe.': total>=40?'⚠️ Average — thik na korle ATS e bad porte paren.':'❌ Weak — CV ta notun kore sajate hobe.';
- document.getElementById('verdictSub').textContent='27 ta check er upor vitti kore. Asol ATS software vede folafol alada hote pare — eta guarantee na.';
- document.getElementById('cats').innerHTML=cats.map(c=>{
-   const s=c.items.reduce((a,i)=>a+i.score,0), m=c.items.reduce((a,i)=>a+i.max,0);
-   return `<div class="cat"><div class="cat-head" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'"><span>${c.name}</span><span>${s} / ${m}</span></div><div class="cat-body">${c.items.map(it=>`<div class="check ${it.status}">${it.status==='ok'?'✅':it.status==='warn'?'⚠️':'❌'} ${it.name} — ${it.score}/${it.max}${it.fix?`<small>👉 ${it.fix}</small>`:''}</div>`).join('')}</div></div>`;
- }).join('');
- cats.forEach(c=>c.items.forEach(it=>{if(it.fix) tips.push(it.fix);}));
- document.getElementById('kwBox').innerHTML=`<p style="font-size:14px">Hard skills paoa geche: ${hardFound.length?hardFound.map(w=>`<span class="tag">✓ ${w}</span>`).join(''):'—'}</p><p style="font-size:14px;margin-top:6px">Soft skills: ${softFound.length?softFound.map(w=>`<span class="tag">✓ ${w}</span>`).join(''):'—'}</p>${jdSkills.length?`<p style="font-size:14px;margin-top:6px">JD te chaoa kintu CV te nei: ${jdSkills.filter(s=>!low.includes(s)).map(w=>`<span class="tag miss">✕ ${w}</span>`).join('')||'kono ta nei — sob ache!'}</p>`:''}`;
- const flatBullet=bullets[0]?bullets[0].replace(/^[-•*]\s*/,''):'Managed a team and completed daily work.';
- document.getElementById('rewriteBox').innerHTML=`<b>Age:</b> “${flatBullet}”<br><b>Valo kore:</b> “Led a team of 5 and increased sales by 20% in 6 months by improving customer follow-up.”<br><span class="sub">— sonkha + action verb + folafol, ei 3 ta thaklei bullet strong hoy.</span>`;
- document.getElementById('tips').innerHTML=tips.length?[...new Set(tips)].slice(0,12).map(t=>`<li>${t}</li>`).join(''):'<li>Sob thik ache! Ekhon CV ta PDF kore apply korun.</li>';
- document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ var total=Math.round(total/maxTotal*100);
+ var contentQ=Math.round(cats[2].items.reduce(function(a,x){return a+x.score;},0)/cats[2].items.reduce(function(a,x){return a+x.max;},0)*100);
+ document.getElementById("result").style.display="block";
+ document.getElementById("scoreNum").textContent=total;
+ var arc=document.getElementById("gaugeArc");
+ arc.style.stroke=total>=80?"#16a34a":total>=60?"#2563eb":total>=40?"#d97706":"#dc2626";
+ arc.style.strokeDashoffset=452-(452*total/100);
+ document.getElementById("parseRate").textContent=parseRate+"%";
+ document.getElementById("parseBar").style.width=parseRate+"%";
+ document.getElementById("contentScore").textContent=contentQ+" / 100";
+ document.getElementById("contentBar").style.width=contentQ+"%";
+ document.getElementById("verdict").textContent=total>=80?"Excellent — ready to apply, with small fixes.":total>=60?"Good, but fix the weak parts below before applying.":total>=40?"Average — an ATS may filter this out. Fix the priority list first.":"Weak — rebuild the CV with the fix list below.";
+ document.getElementById("verdictSub").textContent="Score "+total+" / 100 • "+wc+" words • "+bullets.length+" bullets • "+secFound+"/5 sections";
+ document.getElementById("cats").innerHTML=cats.map(function(c){
+   var s=c.items.reduce(function(a,x){return a+x.score;},0), m=c.items.reduce(function(a,x){return a+x.max;},0);
+   return '<div class="cat"><div class="cat-head" onclick="var b=this.nextElementSibling;b.style.display=b.style.display===\'none\'?\'block\':\'none\'"><span>'+c.name+'</span><span>'+s+' / '+m+'</span></div><div class="cat-body">'+c.items.map(function(it){return '<div class="check '+it.status+'">'+(it.status==="ok"?"✅":it.status==="warn"?"⚠️":"❌")+' '+it.name+' — '+it.score+'/'+it.max+(it.fix?'<small>👉 '+it.fix+'</small>':'')+'</div>';}).join("")+'</div></div>';
+ }).join("");
+ cats.forEach(function(c){c.items.forEach(function(it){if(it.fix) tips.push(it.fix);});});
+ document.getElementById("kwBox").innerHTML='<p style="font-size:14px">Hard skills found: '+(hardFound.length?hardFound.map(function(w){return '<span class="tag">✓ '+w+'</span>';}).join(""):"—")+'</p><p style="font-size:14px;margin-top:6px">Soft skills: '+(softFound.length?softFound.map(function(w){return '<span class="tag">✓ '+w+'</span>';}).join(""):"—")+'</p>'+(jdSkills.length?'<p style="font-size:14px;margin-top:6px">In the job post but missing from your CV: '+(jdSkills.filter(function(s){return low.indexOf(s)<0;}).map(function(w){return '<span class="tag miss">✕ '+w+'</span>';}).join("")||"None — you have them all!")+'</p>':"");
+ var flatBullet=bullets[0]?bullets[0].replace(/^[-•*]\s*/,""):"Managed a team and completed daily work.";
+ document.getElementById("rewriteBox").innerHTML='<b>Before:</b> “'+flatBullet+'”<br><b>After:</b> “Led a team of 5 and increased sales by 20% in 6 months by improving customer follow-up.”<br><span class="sub">Number + action verb + result — that is what makes a bullet strong.</span>';
+ var uniq=[]; tips.forEach(function(t){if(uniq.indexOf(t)<0) uniq.push(t);});
+ document.getElementById("tips").innerHTML=uniq.length?uniq.slice(0,10).map(function(t){return "<li>"+t+"</li>";}).join(""):"<li>Everything looks good. Export as PDF and apply.</li>";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
